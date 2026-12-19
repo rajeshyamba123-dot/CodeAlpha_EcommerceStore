@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Products | ShopEase{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">WELCOME TO SHoPEASE</p><h1>Find something<br>you’ll love.</h1><p>Browse our products and add your favourites to the cart.</p></div></section>
+<div class="section-heading"><div><h2>Featured products</h2><p>Choose a product to see more details.</p></div></div>
+<div class="product-grid">
+{% for product in products %}
+  <article class="product-card">
+    {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}<div class="image-placeholder">ShopEase</div>{% endif %}
+    <div class="product-info"><h3>{{ product.name }}</h3><p class="price">₹{{ product.price }}</p><p class="stock">{{ product.stock }} in stock</p>
+    <a class="button secondary" href="{% url 'product_detail' product.id %}">View details</a>
+    <form method="post" action="{% url 'add_to_cart' product.id %}">{% csrf_token %}<button class="button" {% if product.stock == 0 %}disabled{% endif %}>Add to cart</button></form>
+    </div>
+  </article>
+{% empty %}<p>No products yet. Add products through the Django admin page.</p>{% endfor %}
+</div>
+{% endblock %}

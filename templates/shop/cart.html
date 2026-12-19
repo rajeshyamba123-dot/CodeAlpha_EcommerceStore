@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Your cart | ShopEase{% endblock %}
+{% block content %}
+<h1>Your shopping cart</h1>
+{% if items %}
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.product.name }}</td><td>₹{{ item.product.price }}</td><td><form class="quantity-form" method="post" action="{% url 'update_cart' item.product.id %}">{% csrf_token %}<input type="number" name="quantity" min="0" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button class="small-button">Update</button></form></td><td>₹{{ item.line_total }}</td><td><form method="post" action="{% url 'remove_from_cart' item.product.id %}">{% csrf_token %}<button class="remove-button">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+<div class="cart-summary"><h2>Grand total: ₹{{ total }}</h2><a class="button" href="{% url 'checkout' %}">Proceed to checkout</a></div>
+{% else %}<div class="empty-state"><h2>Your cart is empty</h2><p>Add a product to get started.</p><a class="button" href="{% url 'home' %}">Browse products</a></div>{% endif %}
+{% endblock %}
